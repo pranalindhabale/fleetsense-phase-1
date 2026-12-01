@@ -16,14 +16,12 @@
 
 ---
 
-## 2. Data Quality Summary 
-
 | Check / Metric | Rule / Criteria | Status | Notes / Row Impact |
 | :--- | :--- | :--- | :--- |
-| Raw Records Ingested: 12,345,678 rows | 12 monthly TLC Parquet files | Verified | 12,345,678 rows |
-| Invalid / Outlier Trips Excluded: 456,789 rows  =  3.7% | Nulls, bad timestamps, invalid fare/distance/zone | Filtered |3.7% |
-| Analysis-Ready Trips (is_analysis_valid):11,888,889 rows = 96.3% | Clean trips used for demand & revenue metrics | Verified | 96.3%|
-| CR-1 Tag Completeness | `business` vs. `personal` assigned to all valid trips | 100% Tagged | 0 NULLs verified across all valid rows |
+| Raw Records Ingested: 660,218 rows | 12 monthly TLC Parquet files | Verified | 660,218 rows |
+| Invalid / Outlier Trips Excluded: 2,187 rows = 0.33% | Nulls, bad timestamps, invalid fare/distance/zone | Filtered | 0.33% |
+| Analysis-Ready Trips (is_analysis_valid): 658,031 rows = 99.67% | Clean trips used for demand & revenue metrics | Verified | 99.67% |
+| CR-1 Tag Completeness | business vs. personal assigned to all valid trips | 100% Tagged | 0 NULLs verified - personal: 538,255, business: 119,776 |
 
 ---
 
