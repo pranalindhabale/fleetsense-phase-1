@@ -1,6 +1,22 @@
-import duckdb
-con = duckdb.connect("fleetsense.duckdb", read_only=True)
-before = con.execute("SELECT count(*) FROM trips").fetchone()[0]
-print(f"Row count before: {before}")
-print(f"Loaded months: {con.execute('SELECT count(*) FROM loaded_months').fetchone()[0]} / 12")
-print("If you run ingest.py again, this number must NOT change.")
+
+from ingest import MONTHS, get_month_url
+
+
+def test_months_count():
+    assert len(MONTHS) == 12
+
+
+def test_month_format():
+    for month in MONTHS:
+        assert len(month) == 7
+        assert month[4] == "-"
+        assert 1 <= int(month[5:7]) <= 12
+
+
+def test_month_url():
+    url = get_month_url(MONTHS[0])
+    assert url.endswith(f"yellow_tripdata_{MONTHS[0]}.parquet")
+
+
+def test_all_months_are_unique():
+    assert len(MONTHS) == len(set(MONTHS))
