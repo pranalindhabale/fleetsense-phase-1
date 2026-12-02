@@ -5,7 +5,7 @@ st.set_page_config(page_title="Fleetsense", layout="wide")
 st.title("Fleetsense - NYC Taxi Demo")
 st.caption("Source: NYC TLC | Built by Pranali")
 
-get_parquet_source() = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
 
 
 def build_date_clause(data_filter: str) -> str:
